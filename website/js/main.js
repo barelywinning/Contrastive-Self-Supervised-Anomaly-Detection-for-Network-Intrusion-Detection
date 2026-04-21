@@ -203,40 +203,79 @@ function initCharts() {
   buildHeroMiniChart();
 }
 
-// ROC Curve
+// ROC Curve — 4 models + dashed diagonal (diagonal hidden from legend)
 function buildROCChart() {
   const ctx = document.getElementById('rocChart');
   if (!ctx) return;
   const labels = ROC_CURVES.labels;
+  // True straight diagonal: only define first and last y-values, span the gap
+  const diag = labels.map((_, i) => i === 0 ? 0 : i === labels.length - 1 ? 1 : null);
+  const legendFilter = { labels: { ...CHART_OPTS.legend.labels, filter: item => item.text !== '__diag__' } };
   new Chart(ctx, {
     type: 'line',
     data: {
       labels,
       datasets: [
-        { label: `Isolation Forest (AUROC ${MODELS[0].auroc})`,  data: ROC_CURVES.if,   borderColor: MODELS[0].color, backgroundColor:'transparent', pointRadius:2, tension:0.4, borderWidth:2, borderDash:[] },
-        { label: `Autoencoder (AUROC ${MODELS[1].auroc})`,       data: ROC_CURVES.ae,   borderColor: MODELS[1].color, backgroundColor:'transparent', pointRadius:2, tension:0.4, borderWidth:2 },
-        { label: `CSSE-v1 (AUROC ${MODELS[2].auroc})`,           data: ROC_CURVES.csse1,borderColor: MODELS[2].color, backgroundColor:'transparent', pointRadius:2, tension:0.4, borderWidth:2 },
-        { label: `CSSE-v2 ★ (AUROC ${MODELS[3].auroc})`,         data: ROC_CURVES.csse2,borderColor: MODELS[3].color, backgroundColor:'rgba(124,58,237,0.08)', pointRadius:2, tension:0.4, borderWidth:3 },
-        { label: 'Random Classifier', data: labels, borderColor:'rgba(255,255,255,0.2)', backgroundColor:'transparent', pointRadius:0, tension:0, borderWidth:1, borderDash:[5,5] },
+        {
+          label: `Isolation Forest (AUC = ${MODELS[0].auroc})`,
+          data: ROC_CURVES.if,
+          borderColor: '#3b82f6',
+          backgroundColor: 'transparent',
+          pointRadius: 0, tension: 0.35, borderWidth: 2,
+        },
+        {
+          label: `Autoencoder (AUC = ${MODELS[1].auroc})`,
+          data: ROC_CURVES.ae,
+          borderColor: '#f97316',
+          backgroundColor: 'transparent',
+          pointRadius: 0, tension: 0.35, borderWidth: 2,
+        },
+        {
+          label: `${MODELS[2].name} (AUC = ${MODELS[2].auroc})`,
+          data: ROC_CURVES.csse1,
+          borderColor: '#06b6d4',
+          backgroundColor: 'transparent',
+          pointRadius: 0, tension: 0.35, borderWidth: 2,
+        },
+        {
+          label: `${MODELS[3].name} (AUC = ${MODELS[3].auroc})`,
+          data: ROC_CURVES.csse2,
+          borderColor: '#10b981',
+          backgroundColor: 'rgba(16,185,129,0.06)',
+          pointRadius: 0, tension: 0.35, borderWidth: 2.5, fill: true,
+        },
+        {
+          label: '__diag__',
+          data: diag,
+          spanGaps: true,
+          borderColor: 'rgba(180,180,180,0.45)',
+          backgroundColor: 'transparent',
+          pointRadius: 0, tension: 0, borderWidth: 1.5,
+          borderDash: [6, 4],
+        },
       ],
     },
     options: {
       responsive: true, maintainAspectRatio: false,
-      interaction: { mode:'index', intersect:false },
+      interaction: { mode: 'index', intersect: false },
       plugins: {
-        legend: CHART_OPTS.legend,
-        tooltip: { backgroundColor:'rgba(10,15,30,0.95)', borderColor:'rgba(255,255,255,0.1)', borderWidth:1, titleColor:'#f1f5f9', bodyColor:'#94a3b8', padding:12 },
+        legend: legendFilter,
+        tooltip: {
+          backgroundColor:'rgba(10,15,30,0.95)', borderColor:'rgba(255,255,255,0.1)',
+          borderWidth:1, titleColor:'#f1f5f9', bodyColor:'#94a3b8', padding:12,
+          filter: item => item.dataset.label !== '__diag__',
+        },
       },
       scales: {
-        x: { title:{ display:true, text:'False Positive Rate (FPR)', color:'#64748b', font:{size:11} }, grid: CHART_OPTS.grid, ticks: CHART_OPTS.tick },
-        y: { title:{ display:true, text:'True Positive Rate (TPR)', color:'#64748b', font:{size:11} }, grid: CHART_OPTS.grid, ticks: CHART_OPTS.tick, min:0, max:1 },
+        x: { title:{ display:true, text:'False Positive Rate', color:'#64748b', font:{size:11} }, grid: CHART_OPTS.grid, ticks: CHART_OPTS.tick, min: 0, max: 1 },
+        y: { title:{ display:true, text:'True Positive Rate', color:'#64748b', font:{size:11} }, grid: CHART_OPTS.grid, ticks: CHART_OPTS.tick, min: 0, max: 1 },
       },
       animation: { duration: 1200, easing:'easeInOutQuart' },
     },
   });
 }
 
-// Precision-Recall Curve
+// Precision-Recall Curve — all 4 models
 function buildPRChart() {
   const ctx = document.getElementById('prChart');
   if (!ctx) return;
@@ -245,10 +284,34 @@ function buildPRChart() {
     data: {
       labels: PR_CURVES.labels,
       datasets: [
-        { label: `IF (P@1000 ${MODELS[0].precision_k})`,          data: PR_CURVES.if,   borderColor: MODELS[0].color, backgroundColor:'transparent', pointRadius:2, tension:0.4, borderWidth:2 },
-        { label: `AE (P@1000 ${MODELS[1].precision_k})`,          data: PR_CURVES.ae,   borderColor: MODELS[1].color, backgroundColor:'transparent', pointRadius:2, tension:0.4, borderWidth:2 },
-        { label: `CSSE-v1 (P@1000 ${MODELS[2].precision_k})`,     data: PR_CURVES.csse1,borderColor: MODELS[2].color, backgroundColor:'transparent', pointRadius:2, tension:0.4, borderWidth:2 },
-        { label: `CSSE-v2 ★ (P@1000 ${MODELS[3].precision_k})`,   data: PR_CURVES.csse2,borderColor: MODELS[3].color, backgroundColor:'rgba(124,58,237,0.08)', pointRadius:2, tension:0.4, borderWidth:3 },
+        {
+          label: `Isolation Forest (AUC = 0.603)`,
+          data: PR_CURVES.if,
+          borderColor: '#3b82f6',
+          backgroundColor: 'transparent',
+          pointRadius: 0, tension: 0.35, borderWidth: 2,
+        },
+        {
+          label: `Autoencoder (AUC = 0.876)`,
+          data: PR_CURVES.ae,
+          borderColor: '#f97316',
+          backgroundColor: 'transparent',
+          pointRadius: 0, tension: 0.35, borderWidth: 2,
+        },
+        {
+          label: `${MODELS[2].name} (AUC = 0.879)`,
+          data: PR_CURVES.csse1,
+          borderColor: '#06b6d4',
+          backgroundColor: 'transparent',
+          pointRadius: 0, tension: 0.35, borderWidth: 2,
+        },
+        {
+          label: `${MODELS[3].name} (AUC = 0.884)`,
+          data: PR_CURVES.csse2,
+          borderColor: '#10b981',
+          backgroundColor: 'rgba(16,185,129,0.06)',
+          pointRadius: 0, tension: 0.35, borderWidth: 2.5, fill: true,
+        },
       ],
     },
     options: {
@@ -259,8 +322,8 @@ function buildPRChart() {
         tooltip: { backgroundColor:'rgba(10,15,30,0.95)', borderColor:'rgba(255,255,255,0.1)', borderWidth:1, titleColor:'#f1f5f9', bodyColor:'#94a3b8', padding:12 },
       },
       scales: {
-        x: { title:{ display:true, text:'Recall', color:'#64748b', font:{size:11} }, grid: CHART_OPTS.grid, ticks: CHART_OPTS.tick },
-        y: { title:{ display:true, text:'Precision', color:'#64748b', font:{size:11} }, grid: CHART_OPTS.grid, ticks: CHART_OPTS.tick, min:0, max:1 },
+        x: { title:{ display:true, text:'Recall', color:'#64748b', font:{size:11} }, grid: CHART_OPTS.grid, ticks: CHART_OPTS.tick, min: 0, max: 1 },
+        y: { title:{ display:true, text:'Precision', color:'#64748b', font:{size:11} }, grid: CHART_OPTS.grid, ticks: CHART_OPTS.tick, min: 0.2, max: 1.0 },
       },
       animation: { duration: 1200, easing:'easeInOutQuart' },
     },
@@ -290,7 +353,7 @@ function buildBarChart() {
       },
       scales: {
         x: { grid: { display:false }, ticks: CHART_OPTS.tick },
-        y: { min: 0.6, max: 1.0, grid: CHART_OPTS.grid, ticks: CHART_OPTS.tick },
+        y: { min: 0, max: 1.0, grid: CHART_OPTS.grid, ticks: CHART_OPTS.tick },
       },
       animation: { duration: 1400, easing:'easeInOutQuart' },
     },
@@ -326,62 +389,87 @@ function buildAttackDonut() {
   });
 }
 
-// Score Distribution
+// Score Distribution — styled as overlapping histogram matching actual Python graph
+// Blue = Normal (0), Red = Anomaly (1), overlapping bars with transparency
 function buildScoreDistChart() {
   const ctx = document.getElementById('scoreDistChart');
   if (!ctx) return;
   new Chart(ctx, {
     type: 'bar',
     data: {
-      labels: SCORE_DISTRIBUTION.bins.map(b => b.toFixed(1)),
+      labels: SCORE_DISTRIBUTION.bins.map(b => b.toFixed(2)),
       datasets: [
-        { label: 'Normal Traffic', data: SCORE_DISTRIBUTION.normal, backgroundColor: 'rgba(16,185,129,0.55)', borderColor:'#10b981', borderWidth:1, borderRadius:3 },
-        { label: 'Attack Traffic', data: SCORE_DISTRIBUTION.attack, backgroundColor: 'rgba(239,68,68,0.55)',  borderColor:'#ef4444', borderWidth:1, borderRadius:3 },
+        {
+          label: 'Normal (0)',
+          data: SCORE_DISTRIBUTION.normal,
+          backgroundColor: 'rgba(59,130,246,0.55)',
+          borderColor: '#3b82f6',
+          borderWidth: 1,
+          borderRadius: 0,
+          categoryPercentage: 1.0,
+          barPercentage: 1.0,
+        },
+        {
+          label: 'Anomaly (1)',
+          data: SCORE_DISTRIBUTION.attack,
+          backgroundColor: 'rgba(239,68,68,0.55)',
+          borderColor: '#ef4444',
+          borderWidth: 1,
+          borderRadius: 0,
+          categoryPercentage: 1.0,
+          barPercentage: 1.0,
+        },
       ],
     },
     options: {
       responsive: true, maintainAspectRatio: false,
       interaction: { mode:'index', intersect:false },
       plugins: {
-        legend: CHART_OPTS.legend,
+        legend: { labels: { color:'#94a3b8', font:{ size:11, weight:'600' }, boxWidth:12, padding:16 } },
         tooltip: { backgroundColor:'rgba(10,15,30,0.95)', borderColor:'rgba(255,255,255,0.1)', borderWidth:1, titleColor:'#f1f5f9', bodyColor:'#94a3b8', padding:12 },
-        annotation: {
-          annotations: {
-            threshold: { type:'line', xMin:10, xMax:10, borderColor:'rgba(245,158,11,0.7)', borderWidth:2, borderDash:[6,3],
-              label:{ content:'90th pct threshold', enabled:true, position:'start', color:'#f59e0b', font:{size:10} } }
-          }
-        }
       },
       scales: {
-        x: { title:{display:true, text:'Anomaly Score (L2 distance from centroid)', color:'#64748b', font:{size:11}}, grid: CHART_OPTS.grid, ticks: CHART_OPTS.tick },
-        y: { title:{display:true, text:'Sample Count', color:'#64748b', font:{size:11}}, grid: CHART_OPTS.grid, ticks: CHART_OPTS.tick },
+        x: {
+          title: { display:true, text:'Anomaly Score (Distance from Centroid)', color:'#64748b', font:{size:11} },
+          grid: CHART_OPTS.grid,
+          ticks: { ...CHART_OPTS.tick, maxTicksLimit: 10 },
+          offset: false,
+          stacked: false,
+        },
+        y: {
+          title: { display:true, text:'Density', color:'#64748b', font:{size:11} },
+          grid: CHART_OPTS.grid,
+          ticks: CHART_OPTS.tick,
+        },
       },
       animation: { duration: 1200 },
     },
   });
 }
 
-// Hero mini ROC preview
+// Hero mini ROC preview — all 4 curves, diagonal hidden from legend
 function buildHeroMiniChart() {
   const ctx = document.getElementById('heroMiniChart');
   if (!ctx) return;
+  // True straight diagonal — only 2 endpoints, span the gap
+  const diag = ROC_CURVES.labels.map((_, i) => i === 0 ? 0 : i === ROC_CURVES.labels.length - 1 ? 1 : null);
   new Chart(ctx, {
     type: 'line',
     data: {
       labels: ROC_CURVES.labels,
       datasets: [
-        { data: ROC_CURVES.csse2, borderColor:'#a78bfa', backgroundColor:'rgba(124,58,237,0.15)', pointRadius:0, tension:0.4, borderWidth:2.5, fill:true },
-        { data: ROC_CURVES.csse1, borderColor:'#06b6d4', backgroundColor:'transparent', pointRadius:0, tension:0.4, borderWidth:1.5 },
-        { data: ROC_CURVES.ae,    borderColor:'#10b981', backgroundColor:'transparent', pointRadius:0, tension:0.4, borderWidth:1.5 },
-        { data: ROC_CURVES.if,    borderColor:'#f59e0b', backgroundColor:'transparent', pointRadius:0, tension:0.4, borderWidth:1.5 },
-        { data: ROC_CURVES.labels, borderColor:'rgba(255,255,255,0.15)', backgroundColor:'transparent', pointRadius:0, tension:0, borderWidth:1, borderDash:[4,4] },
+        { data: ROC_CURVES.csse2, borderColor:'#10b981', backgroundColor:'rgba(16,185,129,0.12)', pointRadius:0, tension:0.35, borderWidth:2.5, fill:true },
+        { data: ROC_CURVES.csse1, borderColor:'#06b6d4', backgroundColor:'transparent', pointRadius:0, tension:0.35, borderWidth:1.8 },
+        { data: ROC_CURVES.ae,    borderColor:'#f97316', backgroundColor:'transparent', pointRadius:0, tension:0.35, borderWidth:1.8 },
+        { data: ROC_CURVES.if,    borderColor:'#3b82f6', backgroundColor:'transparent', pointRadius:0, tension:0.35, borderWidth:1.8 },
+        { data: diag, spanGaps: true, borderColor:'rgba(180,180,180,0.3)', backgroundColor:'transparent', pointRadius:0, tension:0, borderWidth:1, borderDash:[5,4] },
       ],
     },
     options: {
       responsive:true, maintainAspectRatio:false,
       plugins: { legend:{display:false}, tooltip:{enabled:false} },
       scales: {
-        x: { display:false },
+        x: { display:false, min:0, max:1 },
         y: { display:false, min:0, max:1 },
       },
       animation: { duration:1600, easing:'easeInOutQuart' },

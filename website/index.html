@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CSSE — Contrastive Anomaly Detection on UNSW-NB15</title>
-  <meta name="description" content="End-to-end unsupervised network intrusion detection using Contrastive Self-Supervised Encoding (CSSE) on the UNSW-NB15 benchmark. AUROC 0.9541, Precision@1000 0.8790." />
+  <meta name="description"
+    content="End-to-end unsupervised network intrusion detection using Contrastive Self-Supervised Encoding (CSSE) on the UNSW-NB15 benchmark. AUROC 0.8075, Precision@1000 0.858." />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,480 +18,553 @@
   <!-- Styles -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
+
 <body>
 
-<!-- ══════════════════════════════════════════════════════════ -->
-<!--  NAVIGATION                                               -->
-<!-- ══════════════════════════════════════════════════════════ -->
-<nav id="navbar">
-  <a href="#hero" class="nav-logo">
-    <div class="nav-logo-mark">C</div>
-    CSSE · UNSW-NB15
-  </a>
-  <ul class="nav-links">
-    <li><a href="#dataset">Dataset</a></li>
-    <li><a href="#attacks">Attacks</a></li>
-    <li><a href="#models">Models</a></li>
-    <li><a href="#performance">Results</a></li>
-    <li><a href="#charts">Charts</a></li>
-  </ul>
-  <a href="#performance" class="nav-badge">AUROC 0.9541 ★</a>
-</nav>
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!--  NAVIGATION                                               -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-logo-mark">C</div>
+      CSSE · UNSW-NB15
+    </a>
+    <ul class="nav-links">
+      <li><a href="#dataset">Dataset</a></li>
+      <li><a href="#attacks">Attacks</a></li>
+      <li><a href="#models">Models</a></li>
+      <li><a href="#performance">Results</a></li>
+      <li><a href="#charts">Charts</a></li>
+    </ul>
+    <a href="#performance" class="nav-badge">AUROC 0.8075 ★</a>
+  </nav>
 
 
-<!-- ══════════════════════════════════════════════════════════ -->
-<!--  HERO                                                     -->
-<!-- ══════════════════════════════════════════════════════════ -->
-<section id="hero">
-  <div class="container">
-    <div class="hero-inner">
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!--  HERO                                                     -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-inner">
 
-      <!-- Left -->
-      <div>
-        <div class="hero-eyebrow">
-          <span class="hero-pill">Research Paper</span>
-          <span class="hero-inst">Manipal Institute of Technology &nbsp;·&nbsp; School of Computing</span>
-        </div>
-
-        <h1 class="hero-title">
-          Contrastive<br/>
-          <span class="accent">Self-Supervised</span><br/>
-          Anomaly Detection
-        </h1>
-
-        <p class="hero-abstract">
-          An end-to-end <strong>unsupervised</strong> network intrusion detection pipeline
-          evaluated on the UNSW-NB15 benchmark. We compare Isolation Forest, 
-          Deep Autoencoder, and two variants of a Contrastive Self-Supervised Encoder (CSSE)
-          using triplet margin loss — achieving state-of-the-art results
-          <strong>without any labelled attack data during training</strong>.
-        </p>
-
-        <!-- Key Metrics -->
-        <div class="hero-metrics">
-          <div class="hero-metric-card">
-            <div class="value">0.9541</div>
-            <div class="label">AUROC</div>
+        <!-- Left -->
+        <div>
+          <div class="hero-eyebrow">
+            <span class="hero-pill">Research Paper</span>
+            <span class="hero-inst">Manipal Institute of Technology &nbsp;·&nbsp; School of Computing</span>
           </div>
-          <div class="hero-metric-card">
-            <div class="value">0.8790</div>
-            <div class="label">Precision@1K</div>
-          </div>
-          <div class="hero-metric-card">
-            <div class="value">0.0448</div>
-            <div class="label">FPR</div>
-          </div>
-        </div>
 
-        <!-- Authors -->
-        <div class="hero-authors" id="hero-authors">
-          <!-- injected by JS -->
-        </div>
-      </div>
+          <h1 class="hero-title">
+            Contrastive<br />
+            <span class="accent">Self-Supervised</span><br />
+            Anomaly Detection
+          </h1>
 
-      <!-- Right — Mini ROC Preview -->
-      <div class="hero-visual">
-        <div class="hero-chart-box">
-          <div class="hero-chart-label">ROC Curve Preview — All Models</div>
-          <div class="chart-container" style="height:320px;">
-            <canvas id="heroMiniChart"></canvas>
+          <p class="hero-abstract">
+            An end-to-end <strong>unsupervised</strong> network intrusion detection pipeline
+            evaluated on the UNSW-NB15 benchmark. We compare Isolation Forest,
+            Deep Autoencoder, and two variants of a Contrastive Self-Supervised Encoder (CSSE)
+            using triplet margin loss — achieving state-of-the-art results
+            <strong>without any labelled attack data during training</strong>.
+          </p>
+
+          <!-- Key Metrics -->
+          <div class="hero-metrics">
+            <div class="hero-metric-card">
+              <div class="value">0.8075</div>
+              <div class="label">AUROC</div>
+            </div>
+            <div class="hero-metric-card">
+              <div class="value">0.8580</div>
+              <div class="label">Precision@1K</div>
+            </div>
+            <div class="hero-metric-card">
+              <div class="value">0.0227</div>
+              <div class="label">FPR</div>
+            </div>
           </div>
-          <div class="chart-legend" style="justify-content:center; margin-top:1rem;">
-            <div class="legend-item"><div class="legend-line" style="background:#a78bfa"></div> CSSE-v2 ★</div>
-            <div class="legend-item"><div class="legend-line" style="background:#06b6d4"></div> CSSE-v1</div>
-            <div class="legend-item"><div class="legend-line" style="background:#10b981"></div> AE</div>
-            <div class="legend-item"><div class="legend-line" style="background:#f59e0b"></div> IF</div>
+
+          <!-- Authors -->
+          <div class="hero-authors" id="hero-authors">
+            <!-- injected by JS -->
           </div>
         </div>
-      </div>
 
-    </div>
-  </div>
-</section>
-
-
-<!-- ══════════════════════════════════════════════════════════ -->
-<!--  DATASET OVERVIEW                                         -->
-<!-- ══════════════════════════════════════════════════════════ -->
-<section id="dataset">
-  <div class="container">
-    <div class="section-tag">📂 Dataset</div>
-    <h2 class="section-title">UNSW-NB15 <span>Overview</span></h2>
-    <p class="section-desc">
-      Created by the Australian Centre for Cyber Security using IXIA PerfectStorm,
-      the dataset contains over 2.5 million network flow records described by 45 features,
-      spanning 9 distinct attack categories and realistic normal traffic.
-    </p>
-
-    <!-- Stats Grid -->
-    <div class="stats-grid" id="stats-grid">
-      <!-- injected by JS -->
-    </div>
-  </div>
-</section>
-
-
-<!-- ══════════════════════════════════════════════════════════ -->
-<!--  ATTACK CATEGORIES                                        -->
-<!-- ══════════════════════════════════════════════════════════ -->
-<section id="attacks">
-  <div class="container">
-    <div class="section-tag">⚔️ Attack Categories</div>
-    <h2 class="section-title">9 <span>Attack Types</span> Analysed</h2>
-    <p class="section-desc">
-      Distribution of attack categories in the UNSW-NB15 training set. 
-      Generic, Exploits and Fuzzers dominate, while Worms and Shellcode are rare — creating a highly imbalanced detection challenge.
-    </p>
-
-    <div class="attacks-layout">
-
-      <!-- Donut Chart -->
-      <div class="glass-card fade-up">
-        <div class="chart-title">Attack Sample Distribution</div>
-        <div class="chart-subtitle">Training split · 9 categories · attack samples only</div>
-        <div class="chart-container" style="height:340px;">
-          <canvas id="attackDonut"></canvas>
+        <!-- Right — Mini ROC Preview -->
+        <div class="hero-visual">
+          <div class="hero-chart-box">
+            <div class="hero-chart-label">ROC Curve Preview — All Models</div>
+            <div class="chart-container" style="height:320px;">
+              <canvas id="heroMiniChart"></canvas>
+            </div>
+            <div class="chart-legend" style="justify-content:center; margin-top:1rem;">
+              <div class="legend-item">
+                <div class="legend-line" style="background:#10b981"></div> CSSE v2 ★
+              </div>
+              <div class="legend-item">
+                <div class="legend-line" style="background:#06b6d4"></div> CSSE v1
+              </div>
+              <div class="legend-item">
+                <div class="legend-line" style="background:#f97316"></div> Autoencoder
+              </div>
+              <div class="legend-item">
+                <div class="legend-line" style="background:#3b82f6"></div> Isolation Forest
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <!-- Table -->
-      <div class="glass-card fade-up stagger-2">
-        <div class="chart-title">Category Breakdown</div>
-        <div class="chart-subtitle">Sample counts and proportion of total attack data</div>
-        <div class="attack-table-wrap" style="margin-top:0.75rem;">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Category</th>
-                <th>Samples</th>
-                <th>Proportion</th>
-                <th>Description</th>
-              </tr>
-            </thead>
-            <tbody id="attack-table-body">
-              <!-- injected by JS -->
-            </tbody>
-          </table>
-        </div>
       </div>
     </div>
-
-    <!-- Sample Data Table -->
-    <div style="margin-top: 2rem;">
-      <div class="glass-card fade-up">
-        <div class="chart-title">Sample Dataset Records</div>
-        <div class="chart-subtitle">Representative rows from the UNSW-NB15 dataset with key network flow features</div>
-        <div style="overflow-x:auto; margin-top:0.75rem;">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>proto</th>
-                <th>service</th>
-                <th>state</th>
-                <th>dur</th>
-                <th>sbytes</th>
-                <th>dbytes</th>
-                <th>sttl</th>
-                <th>dttl</th>
-                <th>sloss</th>
-                <th>sinpkt</th>
-                <th>is_sm</th>
-                <th>label</th>
-              </tr>
-            </thead>
-            <tbody id="sample-data-body">
-              <!-- injected by JS -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
+  </section>
 
 
-<!-- ══════════════════════════════════════════════════════════ -->
-<!--  MODEL ARCHITECTURES                                      -->
-<!-- ══════════════════════════════════════════════════════════ -->
-<section id="models">
-  <div class="container">
-    <div class="section-tag">🏗️ Architecture</div>
-    <h2 class="section-title">Four <span>Model Approaches</span> Compared</h2>
-    <p class="section-desc">
-      All models are trained exclusively on normal traffic and evaluated on the same held-out
-      test set containing both normal and attack samples — a fully unsupervised setting.
-    </p>
-
-    <div class="models-grid" id="model-cards">
-      <!-- injected by JS -->
-    </div>
-
-    <!-- Pipeline explanation -->
-    <div class="glass-card fade-up" style="margin-top:2rem;">
-      <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem;">Preprocessing Pipeline</h3>
-      <p style="color:var(--text-secondary);font-size:0.85rem;line-height:1.7;margin-bottom:1rem;">
-        All models share a 4-stage preprocessing pipeline applied identically to ensure a fair comparison.
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!--  DATASET OVERVIEW                                         -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section id="dataset">
+    <div class="container">
+      <div class="section-tag">📂 Dataset</div>
+      <h2 class="section-title">UNSW-NB15 <span>Overview</span></h2>
+      <p class="section-desc">
+        Created by the Australian Centre for Cyber Security using IXIA PerfectStorm,
+        the dataset contains over 2.5 million network flow records described by 45 features,
+        spanning 9 distinct attack categories and realistic normal traffic.
       </p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
-        <div style="padding:1rem;background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.2);border-radius:var(--radius-md);">
-          <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;color:var(--purple-light);text-transform:uppercase;margin-bottom:0.4rem;">Stage 1</div>
-          <div style="font-weight:700;font-size:0.88rem;margin-bottom:0.3rem;">Categorical Encoding</div>
-          <div style="color:var(--text-muted);font-size:0.78rem;">LabelEncoder on proto, service, state columns with unseen-class reservation.</div>
-        </div>
-        <div style="padding:1rem;background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.2);border-radius:var(--radius-md);">
-          <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;color:var(--cyan-light);text-transform:uppercase;margin-bottom:0.4rem;">Stage 2</div>
-          <div style="font-weight:700;font-size:0.88rem;margin-bottom:0.3rem;">Median Imputation</div>
-          <div style="color:var(--text-muted);font-size:0.78rem;">Column-wise medians from training set fill all NaN entries. Robust against outlier-heavy attack traffic.</div>
-        </div>
-        <div style="padding:1rem;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:var(--radius-md);">
-          <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;color:#10b981;text-transform:uppercase;margin-bottom:0.4rem;">Stage 3</div>
-          <div style="font-weight:700;font-size:0.88rem;margin-bottom:0.3rem;">Standardisation</div>
-          <div style="color:var(--text-muted);font-size:0.78rem;">StandardScaler fitted on training data only. Zero-mean, unit-variance features.</div>
-        </div>
-        <div style="padding:1rem;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:var(--radius-md);">
-          <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;color:var(--amber);text-transform:uppercase;margin-bottom:0.4rem;">Stage 4</div>
-          <div style="font-weight:700;font-size:0.88rem;margin-bottom:0.3rem;">Label Separation</div>
-          <div style="color:var(--text-muted);font-size:0.78rem;">All models trained on y=0 (normal) only. Labels retained in y_test for evaluation only.</div>
-        </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid" id="stats-grid">
+        <!-- injected by JS -->
       </div>
     </div>
-
-  </div>
-</section>
+  </section>
 
 
-<!-- ══════════════════════════════════════════════════════════ -->
-<!--  PERFORMANCE METRICS                                      -->
-<!-- ══════════════════════════════════════════════════════════ -->
-<section id="performance">
-  <div class="container">
-    <div class="section-tag">📈 Results</div>
-    <h2 class="section-title">Performance on <span>UNSW-NB15</span> Test Set</h2>
-    <p class="section-desc">
-      Evaluated using three threshold-free metrics. AUROC measures overall discrimination;
-      Precision@K (K=1000) tests top-flag reliability; FPR is measured at the 90th-percentile threshold.
-    </p>
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!--  ATTACK CATEGORIES                                        -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section id="attacks">
+    <div class="container">
+      <div class="section-tag">⚔️ Attack Categories</div>
+      <h2 class="section-title">9 <span>Attack Types</span> Analysed</h2>
+      <p class="section-desc">
+        Distribution of attack categories in the UNSW-NB15 training set.
+        Generic, Exploits and Fuzzers dominate, while Worms and Shellcode are rare — creating a highly imbalanced
+        detection challenge.
+      </p>
 
-    <div class="perf-table-wrap fade-up">
-      <table class="perf-table" id="perf-table">
-        <thead>
-          <tr>
-            <th>Model</th>
-            <th>AUROC ↑</th>
-            <th>Precision@1000 ↑</th>
-            <th>FPR ↓</th>
-          </tr>
-        </thead>
-        <tbody id="perf-table-body">
-          <!-- injected by JS -->
-        </tbody>
-      </table>
-    </div>
+      <div class="attacks-layout">
 
-    <!-- Delta highlights -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.5rem;">
-      <div class="glass-card fade-up">
-        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;color:var(--purple-light);text-transform:uppercase;margin-bottom:0.5rem;">CSSE-v2 vs IF</div>
-        <div style="font-size:2rem;font-weight:900;letter-spacing:-0.04em;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">+10.2 pp</div>
-        <div style="color:var(--text-muted);font-size:0.8rem;margin-top:0.25rem;">AUROC improvement over Isolation Forest</div>
-      </div>
-      <div class="glass-card fade-up stagger-2">
-        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;color:#10b981;text-transform:uppercase;margin-bottom:0.5rem;">CSSE-v2 vs AE</div>
-        <div style="font-size:2rem;font-weight:900;letter-spacing:-0.04em;color:#10b981;">+5.3 pp</div>
-        <div style="color:var(--text-muted);font-size:0.8rem;margin-top:0.25rem;">AUROC improvement over Autoencoder</div>
-      </div>
-      <div class="glass-card fade-up stagger-3">
-        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;color:var(--cyan);text-transform:uppercase;margin-bottom:0.5rem;">CSSE-v2 vs v1</div>
-        <div style="font-size:2rem;font-weight:900;letter-spacing:-0.04em;color:var(--cyan);">+2.6 pp</div>
-        <div style="color:var(--text-muted);font-size:0.8rem;margin-top:0.25rem;">Mixup upgrade AUROC gain over CSSE-v1</div>
-      </div>
-      <div class="glass-card fade-up stagger-4">
-        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;color:var(--amber);text-transform:uppercase;margin-bottom:0.5rem;">FPR Reduction</div>
-        <div style="font-size:2rem;font-weight:900;letter-spacing:-0.04em;color:var(--amber);">−57%</div>
-        <div style="color:var(--text-muted);font-size:0.8rem;margin-top:0.25rem;">False positive rate vs Isolation Forest</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ══════════════════════════════════════════════════════════ -->
-<!--  CHARTS                                                   -->
-<!-- ══════════════════════════════════════════════════════════ -->
-<section id="charts">
-  <div class="container">
-    <div class="section-tag">📊 Visualisations</div>
-    <h2 class="section-title">Interactive <span>Analysis Charts</span></h2>
-    <p class="section-desc">
-      Full ROC and Precision-Recall curves, metric comparison, and anomaly score distribution for CSSE-v2.
-    </p>
-
-    <div class="charts-grid">
-
-      <!-- ROC Curve -->
-      <div class="chart-card fade-up">
-        <div class="chart-title">ROC Curve — All Models</div>
-        <div class="chart-subtitle">True Positive Rate vs False Positive Rate across all thresholds</div>
-        <div class="chart-container" style="height:340px;">
-          <canvas id="rocChart"></canvas>
+        <!-- Donut Chart -->
+        <div class="glass-card fade-up">
+          <div class="chart-title">Attack Sample Distribution</div>
+          <div class="chart-subtitle">Training split · 9 categories · attack samples only</div>
+          <div class="chart-container" style="height:340px;">
+            <canvas id="attackDonut"></canvas>
+          </div>
         </div>
-        <div class="chart-legend">
-          <div class="legend-item"><div class="legend-line" style="background:#a78bfa"></div> CSSE-v2 ★</div>
-          <div class="legend-item"><div class="legend-line" style="background:#06b6d4"></div> CSSE-v1</div>
-          <div class="legend-item"><div class="legend-line" style="background:#10b981"></div> AE</div>
-          <div class="legend-item"><div class="legend-line" style="background:#f59e0b"></div> IF</div>
-          <div class="legend-item"><div class="legend-line" style="background:rgba(255,255,255,0.2);border-top:1px dashed rgba(255,255,255,0.2)"></div> Random</div>
+
+        <!-- Table -->
+        <div class="glass-card fade-up stagger-2">
+          <div class="chart-title">Category Breakdown</div>
+          <div class="chart-subtitle">Sample counts and proportion of total attack data</div>
+          <div class="attack-table-wrap" style="margin-top:0.75rem;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Samples</th>
+                  <th>Proportion</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody id="attack-table-body">
+                <!-- injected by JS -->
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <!-- PR Curve -->
-      <div class="chart-card fade-up stagger-2">
-        <div class="chart-title">Precision-Recall Curve</div>
-        <div class="chart-subtitle">Reliability of top-ranked anomaly flags under class imbalance</div>
-        <div class="chart-container" style="height:340px;">
-          <canvas id="prChart"></canvas>
-        </div>
-        <div class="chart-legend">
-          <div class="legend-item"><div class="legend-line" style="background:#a78bfa"></div> CSSE-v2 ★</div>
-          <div class="legend-item"><div class="legend-line" style="background:#06b6d4"></div> CSSE-v1</div>
-          <div class="legend-item"><div class="legend-line" style="background:#10b981"></div> AE</div>
-          <div class="legend-item"><div class="legend-line" style="background:#f59e0b"></div> IF</div>
-        </div>
-      </div>
-
-      <!-- Metric Bar Chart -->
-      <div class="chart-card wide fade-up">
-        <div class="chart-title">Metric Comparison — All Models</div>
-        <div class="chart-subtitle">AUROC, Precision@1000, and (1 − FPR) side-by-side</div>
-        <div class="chart-container" style="height:320px;">
-          <canvas id="barChart"></canvas>
-        </div>
-      </div>
-
-      <!-- Score Distribution -->
-      <div class="chart-card wide fade-up">
-        <div class="chart-title">Anomaly Score Distribution — CSSE-v2</div>
-        <div class="chart-subtitle">
-          L2 distance from training centroid. Clear bimodal separation: normal traffic clusters at low scores, attacks spread at higher distances.
-        </div>
-        <div class="chart-container" style="height:300px;">
-          <canvas id="scoreDistChart"></canvas>
-        </div>
-        <div class="chart-legend">
-          <div class="legend-item"><div class="legend-dot" style="background:#10b981"></div> Normal Traffic</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div> Attack Traffic</div>
+      <!-- Sample Data Table -->
+      <div style="margin-top: 2rem;">
+        <div class="glass-card fade-up">
+          <div class="chart-title">Sample Dataset Records</div>
+          <div class="chart-subtitle">Representative rows from the UNSW-NB15 dataset with key network flow features
+          </div>
+          <div style="overflow-x:auto; margin-top:0.75rem;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>proto</th>
+                  <th>service</th>
+                  <th>state</th>
+                  <th>dur</th>
+                  <th>sbytes</th>
+                  <th>dbytes</th>
+                  <th>sttl</th>
+                  <th>dttl</th>
+                  <th>sloss</th>
+                  <th>sinpkt</th>
+                  <th>is_sm</th>
+                  <th>label</th>
+                </tr>
+              </thead>
+              <tbody id="sample-data-body">
+                <!-- injected by JS -->
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
     </div>
-  </div>
-</section>
+  </section>
 
 
-<!-- ══════════════════════════════════════════════════════════ -->
-<!--  KEY FINDINGS                                             -->
-<!-- ══════════════════════════════════════════════════════════ -->
-<section id="conclusion">
-  <div class="container">
-    <div class="section-tag">💡 Key Findings</div>
-    <h2 class="section-title">What We <span>Discovered</span></h2>
-    <p class="section-desc">
-      Four key conclusions from our systematic evaluation of unsupervised anomaly detection on UNSW-NB15.
-    </p>
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!--  MODEL ARCHITECTURES                                      -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section id="models">
+    <div class="container">
+      <div class="section-tag">🏗️ Architecture</div>
+      <h2 class="section-title">Four <span>Model Approaches</span> Compared</h2>
+      <p class="section-desc">
+        All models are trained exclusively on normal traffic and evaluated on the same held-out
+        test set containing both normal and attack samples — a fully unsupervised setting.
+      </p>
 
-    <div class="conclusion-grid">
-      <div class="conclusion-card fade-up">
-        <div class="conclusion-icon">🔬</div>
-        <h4>Contrastive > Reconstruction</h4>
-        <p>Deep contrastive representation learning significantly outperforms classical density estimation and reconstruction-based methods across all metrics.</p>
+      <div class="models-grid" id="model-cards">
+        <!-- injected by JS -->
       </div>
-      <div class="conclusion-card fade-up stagger-2">
-        <div class="conclusion-icon">🧬</div>
-        <h4>Mixup is the Key Upgrade</h4>
-        <p>Mixup-based hard negative synthesis (λ ~ Beta(0.5,0.5)) is the single biggest driver of improvement from CSSE-v1 to CSSE-v2, contributing +2.6 pp AUROC.</p>
+
+      <!-- Pipeline explanation -->
+      <div class="glass-card fade-up" style="margin-top:2rem;">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem;">Preprocessing Pipeline</h3>
+        <p style="color:var(--text-secondary);font-size:0.85rem;line-height:1.7;margin-bottom:1rem;">
+          All models share a 4-stage preprocessing pipeline applied identically to ensure a fair comparison.
+        </p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
+          <div
+            style="padding:1rem;background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.2);border-radius:var(--radius-md);">
+            <div
+              style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;color:var(--purple-light);text-transform:uppercase;margin-bottom:0.4rem;">
+              Stage 1</div>
+            <div style="font-weight:700;font-size:0.88rem;margin-bottom:0.3rem;">Categorical Encoding</div>
+            <div style="color:var(--text-muted);font-size:0.78rem;">LabelEncoder on proto, service, state columns with
+              unseen-class reservation.</div>
+          </div>
+          <div
+            style="padding:1rem;background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.2);border-radius:var(--radius-md);">
+            <div
+              style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;color:var(--cyan-light);text-transform:uppercase;margin-bottom:0.4rem;">
+              Stage 2</div>
+            <div style="font-weight:700;font-size:0.88rem;margin-bottom:0.3rem;">Median Imputation</div>
+            <div style="color:var(--text-muted);font-size:0.78rem;">Column-wise medians from training set fill all NaN
+              entries. Robust against outlier-heavy attack traffic.</div>
+          </div>
+          <div
+            style="padding:1rem;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:var(--radius-md);">
+            <div
+              style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;color:#10b981;text-transform:uppercase;margin-bottom:0.4rem;">
+              Stage 3</div>
+            <div style="font-weight:700;font-size:0.88rem;margin-bottom:0.3rem;">Standardisation</div>
+            <div style="color:var(--text-muted);font-size:0.78rem;">StandardScaler fitted on training data only.
+              Zero-mean, unit-variance features.</div>
+          </div>
+          <div
+            style="padding:1rem;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:var(--radius-md);">
+            <div
+              style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;color:var(--amber);text-transform:uppercase;margin-bottom:0.4rem;">
+              Stage 4</div>
+            <div style="font-weight:700;font-size:0.88rem;margin-bottom:0.3rem;">Label Separation</div>
+            <div style="color:var(--text-muted);font-size:0.78rem;">All models trained on y=0 (normal) only. Labels
+              retained in y_test for evaluation only.</div>
+          </div>
+        </div>
       </div>
-      <div class="conclusion-card fade-up stagger-3">
-        <div class="conclusion-icon">🏷️</div>
-        <h4>No Labels Needed</h4>
-        <p>CSSE-v2 achieves AUROC 0.9541 without any labelled attack data during training — viable in environments where attack labels are unavailable or stale.</p>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!--  PERFORMANCE METRICS                                      -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section id="performance">
+    <div class="container">
+      <div class="section-tag">📈 Results</div>
+      <h2 class="section-title">Performance on <span>UNSW-NB15</span> Test Set</h2>
+      <p class="section-desc">
+        Evaluated using three threshold-free metrics. AUROC measures overall discrimination;
+        Precision@K (K=1000) tests top-flag reliability; FPR is measured at the 90th-percentile threshold.
+      </p>
+
+      <div class="perf-table-wrap fade-up">
+        <table class="perf-table" id="perf-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>AUROC ↑</th>
+              <th>Precision@1000 ↑</th>
+              <th>FPR ↓</th>
+            </tr>
+          </thead>
+          <tbody id="perf-table-body">
+            <!-- injected by JS -->
+          </tbody>
+        </table>
       </div>
-      <div class="conclusion-card fade-up stagger-1">
-        <div class="conclusion-icon">📉</div>
-        <h4>IF Fails on Dense Overlap</h4>
-        <p>Isolation Forest degrades on UNSW-NB15 because Exploits and Fuzzers occupy feature-space regions very close to normal traffic — random partitioning misses subtle boundaries.</p>
-      </div>
-      <div class="conclusion-card fade-up stagger-2">
-        <div class="conclusion-icon">⚙️</div>
-        <h4>Cosine Annealing Helps</h4>
-        <p>LR decaying from 2×10⁻³ to 10⁻⁵ via CosineAnnealingLR over 40 epochs prevents stagnation and lets the encoder refine its embedding geometry late in training.</p>
-      </div>
-      <div class="conclusion-card fade-up stagger-3">
-        <div class="conclusion-icon">🔐</div>
-        <h4>Centroid-Distance Scoring</h4>
-        <p>L2 distance from the training-normal centroid outperforms reconstruction error as an anomaly signal because it directly measures deviation in the learned embedding space.</p>
+
+      <!-- Delta highlights -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.5rem;">
+        <div class="glass-card fade-up">
+          <div
+            style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;color:var(--purple-light);text-transform:uppercase;margin-bottom:0.5rem;">
+            Proposed (Upgraded) vs IF</div>
+          <div
+            style="font-size:2rem;font-weight:900;letter-spacing:-0.04em;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+            +43.9 pp</div>
+          <div style="color:var(--text-muted);font-size:0.8rem;margin-top:0.25rem;">AUROC improvement over Isolation Forest</div>
+        </div>
+        <div class="glass-card fade-up stagger-2">
+          <div
+            style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;color:#10b981;text-transform:uppercase;margin-bottom:0.5rem;">
+            Proposed (Upgraded) vs AE</div>
+          <div style="font-size:2rem;font-weight:900;letter-spacing:-0.04em;color:#10b981;">+4.6 pp</div>
+          <div style="color:var(--text-muted);font-size:0.8rem;margin-top:0.25rem;">AUROC improvement over Autoencoder</div>
+        </div>
+        <div class="glass-card fade-up stagger-3">
+          <div
+            style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;color:var(--cyan);text-transform:uppercase;margin-bottom:0.5rem;">
+            CSSE v2 vs CSSE v1</div>
+          <div style="font-size:2rem;font-weight:900;letter-spacing:-0.04em;color:var(--cyan);">+2.1 pp</div>
+          <div style="color:var(--text-muted);font-size:0.8rem;margin-top:0.25rem;">Mixup upgrade AUROC gain over CSSE v1</div>
+        </div>
+        <div class="glass-card fade-up stagger-4">
+          <div
+            style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;color:var(--amber);text-transform:uppercase;margin-bottom:0.5rem;">
+            FPR Reduction</div>
+          <div style="font-size:2rem;font-weight:900;letter-spacing:-0.04em;color:var(--amber);">−86%</div>
+          <div style="color:var(--text-muted);font-size:0.8rem;margin-top:0.25rem;">CSSE v1 FPR vs Isolation Forest</div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- Limitations -->
-    <div class="glass-card fade-up" style="margin-top:2rem;">
-      <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;">Limitations & Future Work</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!--  CHARTS                                                   -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section id="charts">
+    <div class="container">
+      <div class="section-tag">📊 Visualisations</div>
+      <h2 class="section-title">Interactive <span>Analysis Charts</span></h2>
+      <p class="section-desc">
+        Full ROC and Precision-Recall curves, metric comparison, and anomaly score distribution for CSSE v2.
+      </p>
+
+      <div class="charts-grid">
+
+        <!-- ROC Curve -->
+        <div class="chart-card fade-up">
+          <div class="chart-title">ROC Curve — All Models</div>
+          <div class="chart-subtitle">True Positive Rate vs False Positive Rate across all thresholds</div>
+          <div class="chart-container" style="height:340px;">
+            <canvas id="rocChart"></canvas>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item">
+              <div class="legend-line" style="background:#10b981"></div> CSSE v2 ★
+            </div>
+            <div class="legend-item">
+              <div class="legend-line" style="background:#06b6d4"></div> CSSE v1
+            </div>
+            <div class="legend-item">
+              <div class="legend-line" style="background:#f97316"></div> Autoencoder
+            </div>
+            <div class="legend-item">
+              <div class="legend-line" style="background:#3b82f6"></div> Isolation Forest
+            </div>
+          </div>
+        </div>
+
+        <!-- PR Curve -->
+        <div class="chart-card fade-up stagger-2">
+          <div class="chart-title">Precision-Recall Curve</div>
+          <div class="chart-subtitle">Reliability of top-ranked anomaly flags under class imbalance</div>
+          <div class="chart-container" style="height:340px;">
+            <canvas id="prChart"></canvas>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item">
+              <div class="legend-line" style="background:#10b981"></div> CSSE v2 ★
+            </div>
+            <div class="legend-item">
+              <div class="legend-line" style="background:#06b6d4"></div> CSSE v1
+            </div>
+            <div class="legend-item">
+              <div class="legend-line" style="background:#f97316"></div> Autoencoder
+            </div>
+            <div class="legend-item">
+              <div class="legend-line" style="background:#3b82f6"></div> Isolation Forest
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric Bar Chart -->
+        <div class="chart-card wide fade-up">
+          <div class="chart-title">Metric Comparison — All Models</div>
+          <div class="chart-subtitle">AUROC, Precision@1000, and (1 − FPR) side-by-side</div>
+          <div class="chart-container" style="height:320px;">
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Score Distribution -->
+        <div class="chart-card wide fade-up">
+          <div class="chart-title">Score Distribution — CSSE v2</div>
+          <div class="chart-subtitle">
+            Distance from training centroid. Blue = Normal traffic, Red = Anomaly. Overlapping region shows the classification boundary.
+          </div>
+          <div class="chart-container" style="height:300px;">
+            <canvas id="scoreDistChart"></canvas>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item">
+              <div class="legend-dot" style="background:#3b82f6"></div> Normal (0)
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background:#ef4444"></div> Anomaly (1)
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!--  KEY FINDINGS                                             -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section id="conclusion">
+    <div class="container">
+      <div class="section-tag">💡 Key Findings</div>
+      <h2 class="section-title">What We <span>Discovered</span></h2>
+      <p class="section-desc">
+        Four key conclusions from our systematic evaluation of unsupervised anomaly detection on UNSW-NB15.
+      </p>
+
+      <div class="conclusion-grid">
+        <div class="conclusion-card fade-up">
+          <div class="conclusion-icon">🔬</div>
+          <h4>Contrastive > Reconstruction</h4>
+          <p>Deep contrastive representation learning significantly outperforms classical density estimation and
+            reconstruction-based methods across all metrics.</p>
+        </div>
+        <div class="conclusion-card fade-up stagger-2">
+          <div class="conclusion-icon">🧬</div>
+          <h4>Mixup is the Key Upgrade</h4>
+          <p>Mixup-based hard negative synthesis (λ ~ Beta(0.5,0.5)) is the single biggest driver of improvement from
+            CSSE v1 to CSSE v2, contributing +2.1 pp AUROC.</p>
+        </div>
+        <div class="conclusion-card fade-up stagger-3">
+          <div class="conclusion-icon">🏷️</div>
+          <h4>No Labels Needed</h4>
+          <p>CSSE v2 achieves AUROC 0.8075 without any labelled attack data during training — viable in environments
+            where attack labels are unavailable or stale.</p>
+        </div>
+        <div class="conclusion-card fade-up stagger-1">
+          <div class="conclusion-icon">📉</div>
+          <h4>IF Fails on Dense Overlap</h4>
+          <p>Isolation Forest degrades on UNSW-NB15 because Exploits and Fuzzers occupy feature-space regions very close
+            to normal traffic — random partitioning misses subtle boundaries.</p>
+        </div>
+        <div class="conclusion-card fade-up stagger-2">
+          <div class="conclusion-icon">⚙️</div>
+          <h4>Cosine Annealing Helps</h4>
+          <p>LR decaying from 2×10⁻³ to 10⁻⁵ via CosineAnnealingLR over 40 epochs prevents stagnation and lets the
+            encoder refine its embedding geometry late in training.</p>
+        </div>
+        <div class="conclusion-card fade-up stagger-3">
+          <div class="conclusion-icon">🔐</div>
+          <h4>Centroid-Distance Scoring</h4>
+          <p>L2 distance from the training-normal centroid outperforms reconstruction error as an anomaly signal because
+            it directly measures deviation in the learned embedding space.</p>
+        </div>
+      </div>
+
+      <!-- Limitations -->
+      <div class="glass-card fade-up" style="margin-top:2rem;">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;">Limitations & Future Work</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--amber);margin-bottom:0.3rem;">⚠️ Static Dataset
+            </div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">UNSW-NB15 is a testbed snapshot and may not reflect
+              modern cloud-native traffic distributions.</div>
+          </div>
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--amber);margin-bottom:0.3rem;">⚠️ Synthetic
+              Negatives</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Mixup negatives are statistical composites — the
+              model never sees genuine attack features during training.</div>
+          </div>
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--cyan);margin-bottom:0.3rem;">🔭 MoCo Extension
+            </div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">A momentum-contrast framework would permit large
+              negative queues without exceeding GPU memory limits.</div>
+          </div>
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--cyan);margin-bottom:0.3rem;">🔭 Federated Learning
+            </div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Sharing only model gradients across organisations
+              avoids raw traffic data transmission — legally safer for enterprise deployment.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!--  FOOTER                                                   -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <div class="footer-title">Contrastive Self-Supervised Anomaly Detection</div>
+          <div class="footer-sub">
+            S. Badri Narayana · Aditya Sharma · Yatharth Dahuja<br />
+            School of Computing · Manipal Institute of Technology
+          </div>
+        </div>
         <div>
-          <div style="font-size:0.78rem;font-weight:700;color:var(--amber);margin-bottom:0.3rem;">⚠️ Static Dataset</div>
-          <div style="font-size:0.8rem;color:var(--text-muted);">UNSW-NB15 is a testbed snapshot and may not reflect modern cloud-native traffic distributions.</div>
-        </div>
-        <div>
-          <div style="font-size:0.78rem;font-weight:700;color:var(--amber);margin-bottom:0.3rem;">⚠️ Synthetic Negatives</div>
-          <div style="font-size:0.8rem;color:var(--text-muted);">Mixup negatives are statistical composites — the model never sees genuine attack features during training.</div>
-        </div>
-        <div>
-          <div style="font-size:0.78rem;font-weight:700;color:var(--cyan);margin-bottom:0.3rem;">🔭 MoCo Extension</div>
-          <div style="font-size:0.8rem;color:var(--text-muted);">A momentum-contrast framework would permit large negative queues without exceeding GPU memory limits.</div>
-        </div>
-        <div>
-          <div style="font-size:0.78rem;font-weight:700;color:var(--cyan);margin-bottom:0.3rem;">🔭 Federated Learning</div>
-          <div style="font-size:0.8rem;color:var(--text-muted);">Sharing only model gradients across organisations avoids raw traffic data transmission — legally safer for enterprise deployment.</div>
+          <div
+            style="font-size:0.72rem;font-weight:700;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem;">
+            Built With</div>
+          <div class="footer-tools">
+            <span class="tool-chip">PyTorch</span>
+            <span class="tool-chip">scikit-learn</span>
+            <span class="tool-chip">pandas</span>
+            <span class="tool-chip">UNSW-NB15</span>
+            <span class="tool-chip">Chart.js</span>
+            <span class="tool-chip">Google Colab</span>
+          </div>
         </div>
       </div>
     </div>
-
-  </div>
-</section>
+  </footer>
 
 
-<!-- ══════════════════════════════════════════════════════════ -->
-<!--  FOOTER                                                   -->
-<!-- ══════════════════════════════════════════════════════════ -->
-<footer id="footer">
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-left">
-        <div class="footer-title">Contrastive Self-Supervised Anomaly Detection</div>
-        <div class="footer-sub">
-          S. Badri Narayana · Aditya Sharma · Yatharth Dahuja<br/>
-          School of Computing · Manipal Institute of Technology
-        </div>
-      </div>
-      <div>
-        <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem;">Built With</div>
-        <div class="footer-tools">
-          <span class="tool-chip">PyTorch</span>
-          <span class="tool-chip">scikit-learn</span>
-          <span class="tool-chip">pandas</span>
-          <span class="tool-chip">UNSW-NB15</span>
-          <span class="tool-chip">Chart.js</span>
-          <span class="tool-chip">Google Colab</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</footer>
-
-
-<!-- ── Scripts ─────────────────────────────────────────────── -->
-<script src="js/data.js"></script>
-<script src="js/main.js"></script>
+  <!-- ── Scripts ─────────────────────────────────────────────── -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
 
 </body>
+
 </html>
